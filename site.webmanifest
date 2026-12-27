@@ -1,0 +1,17 @@
+{
+  "name": "YOUNG CODE — Developer Portfolio",
+  "short_name": "YOUNG CODE",
+  "description": "Young Mind. Modern Code.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090D",
+  "theme_color": "#08090D",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

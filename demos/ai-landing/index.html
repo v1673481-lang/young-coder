@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b12" />
+    <meta name="description" content="Sona — a demo concept for an AI research workspace. Ask across your sources, see where answers come from and turn threads into notes." />
+    <title>Sona — Read less. Understand more. | Demo concept</title>
+    <style>
+      :root {
+        --bg: #070b12;
+        --bg-2: #0c121e;
+        --panel: #111927;
+        --panel-2: #151f30;
+        --ink: #f4f7fb;
+        --muted: #8893a7;
+        --muted-2: #b3bdce;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-2: rgba(255, 255, 255, 0.16);
+        --lime: #c9f66b;
+        --lime-2: #dcff92;
+        --ice: #7cd8ff;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        --pad: clamp(20px, 4.4vw, 60px);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      body::before { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse 48% 40% at 78% 8%, rgba(74, 129, 255, 0.2), transparent 70%), radial-gradient(ellipse 38% 38% at 15% 55%, rgba(201, 246, 107, 0.06), transparent 72%); }
+      h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+      ul, ol { margin: 0; padding: 0; list-style: none; }
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      svg { display: block; }
+      :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+      .wrap { width: min(100% - var(--pad) * 2, 1200px); margin-inline: auto; }
+      .demo-bar { display: flex; justify-content: space-between; gap: 16px; padding: 8px var(--pad); border-bottom: 1px solid var(--line); background: #05080e; color: #8995aa; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+      .demo-bar span:first-child { color: var(--lime); }
+      header { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 18, 0.78); backdrop-filter: blur(18px); border-bottom: 1px solid transparent; transition: border-color 0.3s, background-color 0.3s; }
+      header.is-scrolled { border-color: var(--line); background: rgba(7, 11, 18, 0.9); }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 76px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 21px; line-height: 1; letter-spacing: -0.045em; }
+      .brand-mark { position: relative; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: var(--lime); color: #0b1110; }
+      .brand-mark svg { width: 18px; height: 18px; }
+      .nav-links { display: flex; align-items: center; gap: 28px; color: #a5afc1; font-size: 14px; }
+      .nav-links a { padding: 8px 0; transition: color 0.25s; }
+      .nav-links a:hover { color: var(--ink); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; transition: transform 0.35s var(--ease), background-color 0.3s, border-color 0.3s, box-shadow 0.35s, color 0.3s; }
+      .btn:hover { transform: translateY(-2px); }
+      .btn:active { transform: translateY(0) scale(0.985); }
+      .btn--lime { background: var(--lime); color: #0a1009; box-shadow: 0 12px 32px -16px rgba(201, 246, 107, 0.7); }
+      .btn--lime:hover { background: var(--lime-2); box-shadow: 0 18px 38px -14px rgba(201, 246, 107, 0.55); }
+      .btn--ghost { border-color: var(--line-2); background: rgba(255,255,255,0.03); color: var(--ink); }
+      .btn--ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.065); }
+      .nav .btn { min-height: 42px; padding-inline: 17px; }
+      .hero { padding: clamp(52px, 7vw, 96px) 0 clamp(52px, 6.5vw, 88px); }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; gap: clamp(30px, 5vw, 66px); }
+      .badge-line { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 7px 11px 7px 9px; border: 1px solid var(--line); border-radius: 999px; background: rgba(17,25,39,0.7); color: var(--muted-2); font-family: var(--mono); font-size: 9.5px; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; }
+      .badge-line i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(201, 246, 107, 0.65); }
+      h1 { font-size: clamp(3.2rem, 7.3vw, 6.6rem); font-weight: 630; line-height: 0.92; letter-spacing: -0.07em; text-wrap: balance; }
+      h1 em { display: inline-block; color: var(--lime); font-family: var(--serif); font-weight: 400; letter-spacing: -0.045em; }
+      .hero-copy > p { max-width: 49ch; margin-top: 26px; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.13rem); line-height: 1.7; text-wrap: pretty; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 31px; }
+      .hero-proof { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; color: #758196; font-family: var(--mono); font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; }
+      .hero-proof span { display: inline-flex; align-items: center; gap: 8px; }
+      .hero-proof span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #66748c; }
+      .demo-card { position: relative; overflow: hidden; border: 1px solid var(--line-2); border-radius: 24px; background: linear-gradient(155deg, #172134 0%, #0e1624 68%, #0c1320 100%); box-shadow: 0 42px 86px -42px rgba(0, 0, 0, 0.9), 0 0 80px -48px rgba(95, 145, 255, 0.7); }
+      .demo-card::before { content: ""; position: absolute; top: -35%; right: -15%; width: 55%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(108, 150, 255, 0.3), transparent 68%); filter: blur(30px); pointer-events: none; }
+      .demo-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 17px; border-bottom: 1px solid var(--line); }
+      .demo-dots { display: flex; gap: 5px; }
+      .demo-dots i { width: 6px; height: 6px; border-radius: 50%; background: #6c778b; opacity: 0.6; }
+      .demo-top strong { color: #c4cedf; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+      .demo-top span:last-child { padding: 4px 8px; border: 1px solid rgba(201,246,107,0.25); border-radius: 99px; color: var(--lime); font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .demo-body { position: relative; z-index: 1; padding: 18px; }
+      .source-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
+      .source-row > span { margin-right: 2px; color: var(--muted); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .source-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,0.035); color: #aab5c8; font-family: var(--mono); font-size: 8.5px; }
+      .source-chip i { width: 5px; height: 5px; border-radius: 2px; background: #75a3ff; }
+      .source-chip:nth-of-type(2) i { background: #f6b96f; }
+      .source-chip:nth-of-type(3) i { background: #8be4b1; }
+      .prompt-box { display: flex; align-items: flex-end; gap: 10px; padding: 12px 12px 12px 15px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(6, 11, 19, 0.62); transition: border-color 0.25s, box-shadow 0.25s; }
+      .prompt-box:focus-within { border-color: rgba(201, 246, 107, 0.5); box-shadow: 0 0 0 4px rgba(201, 246, 107, 0.07); }
+      .prompt-box label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .prompt-box input { flex: 1; min-width: 0; min-height: 36px; padding: 4px 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; line-height: 1.4; }
+      .prompt-box input::placeholder { color: #69778e; }
+      .ask-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px; background: var(--lime); color: #0b100a; transition: transform 0.3s var(--ease), background-color 0.25s; }
+      .ask-btn:hover { background: var(--lime-2); transform: translateY(-2px); }
+      .ask-btn:active { transform: scale(0.94); }
+      .answer { min-height: 238px; margin-top: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: rgba(8, 13, 23, 0.58); }
+      .answer-head { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; color: var(--muted); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+      .answer-head i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px rgba(201, 246, 107, 0.75); }
+      .answer h3 { font-size: clamp(1.05rem, 1.55vw, 1.25rem); font-weight: 580; line-height: 1.35; letter-spacing: -0.025em; color: var(--ink); }
+      .answer p.answer-copy { margin-top: 9px; color: var(--muted-2); font-size: 13px; line-height: 1.65; }
+      .answer-points { display: grid; gap: 7px; margin-top: 12px; }
+      .answer-points li { display: flex; gap: 8px; color: #c3ccda; font-size: 12px; line-height: 1.45; }
+      .answer-points li::before { content: ""; flex: 0 0 auto; width: 4px; height: 4px; margin-top: 6px; border-radius: 50%; background: var(--lime); }
+      .answer-cite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .answer-cite span { padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; }
+      .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: #647188; font-family: var(--mono); font-size: 8px; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; }
+      .demo-foot span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+      .demo-foot i { width: 4px; height: 4px; border-radius: 50%; background: #78879c; }
+      .answer.is-thinking { opacity: 0.55; }
+      .logo-band { padding: 25px 0; border-block: 1px solid var(--line); background: rgba(10, 15, 24, 0.55); }
+      .logo-band-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px 28px; color: #738096; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase; }
+      .logo-band span { display: inline-flex; align-items: center; gap: 10px; }
+      .logo-band span::before { content: "✳"; color: #627089; font-size: 11px; }
+      .section { padding: clamp(76px, 9vw, 132px) 0; }
+      .section-head { max-width: 800px; margin-bottom: clamp(36px, 4.8vw, 58px); }
+      .kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--muted); font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+      .kicker::before { content: ""; width: 24px; height: 1px; background: var(--lime); }
+      .section-head h2 { font-size: clamp(2.5rem, 5vw, 4.7rem); font-weight: 610; line-height: 0.98; letter-spacing: -0.062em; text-wrap: balance; }
+      .section-head h2 em { color: var(--lime); font-family: var(--serif); font-weight: 400; letter-spacing: -0.035em; }
+      .section-head p { max-width: 53ch; margin-top: 20px; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.7; text-wrap: pretty; }
+      .bento { display: grid; grid-template-columns: 1.08fr 0.92fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .feature { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: clamp(22px, 2.8vw, 34px); overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(155deg, rgba(20,30,48,0.92), rgba(12,18,30,0.94)); transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s; }
+      .feature:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 26px 50px -34px rgba(0,0,0,0.85); transform: translateY(-4px); }
+      .feature--tall { grid-row: 1 / span 2; min-height: 560px; background: linear-gradient(160deg, #17243a 0%, #0e1727 66%, #0c1421 100%); }
+      .feature-num { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; }
+      .feature h3 { margin-top: auto; padding-top: 56px; font-size: clamp(1.5rem, 2.15vw, 2.05rem); font-weight: 590; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+      .feature p { max-width: 42ch; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.68; text-wrap: pretty; }
+      .feature-visual { position: relative; margin-bottom: 30px; border: 1px solid var(--line); border-radius: 15px; background: rgba(7, 12, 21, 0.52); overflow: hidden; }
+      .feature--tall .feature-visual { min-height: 225px; padding: 17px; }
+      .thread { display: grid; gap: 9px; }
+      .thread-row { display: grid; grid-template-columns: 72px minmax(0,1fr); align-items: center; gap: 10px; font-family: var(--mono); font-size: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+      .thread-row i { display: block; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.055); position: relative; overflow: hidden; }
+      .thread-row i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 65%); border-radius: inherit; background: linear-gradient(90deg, rgba(124, 169, 255, 0.58), rgba(201, 246, 107, 0.4)); }
+      .thread-row:nth-child(2) i::before { width: 84%; background: linear-gradient(90deg, rgba(124, 169, 255, 0.35), rgba(201, 246, 107, 0.5)); }
+      .thread-row:nth-child(3) i::before { width: 47%; background: linear-gradient(90deg, rgba(124, 169, 255, 0.5), rgba(124, 216, 255, 0.45)); }
+      .thread-row:nth-child(4) i::before { width: 70%; background: linear-gradient(90deg, rgba(201, 246, 107, 0.46), rgba(124, 169, 255, 0.35)); }
+      .thread-caption { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); color: #77869c; font-family: var(--mono); font-size: 8px; letter-spacing: 0.05em; }
+      .mini-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border: 1px solid rgba(201,246,107,0.19); border-radius: 10px; background: rgba(201,246,107,0.055); color: #d6e8b3; font-size: 11.5px; line-height: 1.45; }
+      .mini-note b { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 17px; height: 17px; border-radius: 5px; background: var(--lime); color: #10160a; font-size: 11px; }
+      .swap-demo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+      .doc-stack { display: grid; gap: 7px; }
+      .doc-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.09); }
+      .doc-line.short { width: 59%; }
+      .doc-line.lime { background: rgba(201,246,107,0.37); }
+      .swap-arrow { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: #10160a; font-size: 14px; }
+      .profile { height: 92px; border: 1px solid var(--line); border-radius: 50% 50% 44% 44%; background: radial-gradient(circle at 50% 34%, rgba(124, 216, 255, 0.42) 0 12%, transparent 13%), linear-gradient(160deg, rgba(107, 144, 255, 0.5), rgba(201, 246, 107, 0.2)); }
+      .profile-line { height: 7px; margin-top: 7px; border-radius: 4px; background: rgba(255,255,255,0.08); }
+      .profile-line.short { width: 64%; margin-inline: auto; }
+      .sync-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; color: var(--muted); font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .sync-row span { display: inline-flex; align-items: center; gap: 6px; }
+      .sync-row i { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px rgba(201,246,107,.5); }
+      .how { background: linear-gradient(180deg, transparent, rgba(14, 21, 35, 0.6) 30%, transparent); }
+      .how-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); align-items: start; gap: clamp(34px, 7vw, 96px); }
+      .how-intro { position: sticky; top: 110px; }
+      .how-intro h2 { font-size: clamp(2.5rem, 4.6vw, 4.4rem); font-weight: 610; line-height: 0.98; letter-spacing: -0.06em; text-wrap: balance; }
+      .how-intro h2 em { color: var(--lime); font-family: var(--serif); font-weight: 400; letter-spacing: -0.035em; }
+      .how-intro p { max-width: 37ch; margin-top: 20px; color: var(--muted); font-size: 15px; line-height: 1.72; }
+      .how-intro .btn { margin-top: 28px; }
+      .how-steps { position: relative; display: grid; }
+      .how-steps::before { content: ""; position: absolute; top: 36px; bottom: 44px; left: 23px; width: 1px; background: linear-gradient(180deg, rgba(201,246,107,.4), var(--line)); }
+      .how-step { position: relative; display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; padding-bottom: 38px; }
+      .how-step:last-child { padding-bottom: 0; }
+      .how-num { position: relative; z-index: 1; display: grid; place-items: center; width: 47px; height: 47px; border: 1px solid rgba(201,246,107,0.25); border-radius: 50%; background: var(--bg-2); color: var(--lime); font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; box-shadow: 0 0 0 6px rgba(7,11,18,0.9); }
+      .how-step h3 { padding-top: 6px; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 590; line-height: 1.15; letter-spacing: -0.04em; }
+      .how-step p { max-width: 50ch; margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.7; text-wrap: pretty; }
+      .how-step .mini-label { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; color: #aab4c4; font-family: var(--mono); font-size: 8px; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; }
+      .quote-band { padding: 0 0 clamp(68px, 8vw, 116px); }
+      .quote { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 24px; padding: clamp(28px, 4vw, 50px); overflow: hidden; border: 1px solid var(--line); border-radius: 25px; background: linear-gradient(125deg, rgba(201,246,107,0.1), rgba(15,24,39,0.85) 42%, rgba(14,22,36,0.9)); }
+      .quote::after { content: ""; position: absolute; right: -8%; bottom: -60%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(201,246,107,0.2), transparent 68%); filter: blur(26px); pointer-events: none; }
+      .quote-mark { color: var(--lime); font-family: var(--serif); font-size: clamp(4.5rem, 8vw, 7rem); line-height: 0.72; }
+      .quote blockquote { position: relative; z-index: 1; max-width: 27ch; font-family: var(--serif); font-size: clamp(1.7rem, 3.1vw, 2.8rem); font-style: italic; font-weight: 400; line-height: 1.13; letter-spacing: -0.03em; color: #edf4e8; text-wrap: balance; }
+      .quote figcaption { position: relative; z-index: 1; margin-top: 18px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; }
+      .final { padding: 0 0 clamp(72px, 8vw, 118px); }
+      .final-inner { display: flex; flex-direction: column; align-items: center; padding: clamp(34px, 5vw, 68px) 24px; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(88, 131, 255, 0.2), transparent 70%), rgba(12, 18, 30, 0.7); text-align: center; }
+      .final h2 { max-width: 16ch; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 610; line-height: 0.98; letter-spacing: -0.063em; text-wrap: balance; }
+      .final h2 em { color: var(--lime); font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
+      .final p { max-width: 48ch; margin-top: 20px; color: var(--muted); font-size: 15px; line-height: 1.72; }
+      .final .hero-actions { justify-content: center; margin-top: 28px; }
+      .final small { margin-top: 18px; color: #67758b; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.07em; text-transform: uppercase; }
+      footer { padding: 31px 0 28px; border-top: 1px solid var(--line); background: #05080e; }
+      .footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; }
+      .footer-grid p { color: #718096; font-family: var(--mono); font-size: 9px; line-height: 1.7; letter-spacing: 0.07em; text-transform: uppercase; }
+      .footer-grid a { color: #b6c1d2; }
+      .footer-grid a:hover { color: var(--lime); }
+      @media (max-width: 980px) {
+        .nav-links { display: none; }
+        .hero-grid, .how-grid { grid-template-columns: 1fr; }
+        .demo-card { max-width: 620px; margin-inline: auto; }
+        .bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+        .feature--tall { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
+        .feature--tall .feature-visual { min-height: 190px; }
+        .feature:not(.feature--tall) { min-height: 285px; }
+        .how-intro { position: static; }
+      }
+      @media (max-width: 650px) {
+        .demo-bar span:nth-child(2) { display: none; }
+        .nav { min-height: 68px; }
+        .nav .btn { min-height: 42px; padding-inline: 15px; }
+        .hero { padding-top: 36px; }
+        h1 { font-size: clamp(3rem, 14.3vw, 4.5rem); }
+        .hero-actions .btn { flex: 1 1 170px; }
+        .demo-body { padding: 13px; }
+        .demo-card { border-radius: 21px; }
+        .answer { min-height: 250px; padding: 15px; }
+        .bento { grid-template-columns: 1fr; }
+        .feature, .feature:not(.feature--tall) { min-height: 0; padding: 23px; }
+        .feature h3 { padding-top: 38px; }
+        .feature--tall .feature-visual { min-height: 190px; }
+        .quote { grid-template-columns: 1fr; gap: 10px; border-radius: 21px; }
+        .quote-mark { height: 43px; }
+        .final-inner { border-radius: 22px; padding-inline: 16px; }
+        .final .hero-actions .btn { flex: 1 1 190px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span>Demo concept</span>
+      <span>AI Landing Page · Sona is a fictional product · no model connected</span>
+    </div>
+
+    <header id="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="Sona home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+          </span>
+          <span>sona<span style="color:var(--lime)">.</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#product">Product</a>
+          <a href="#how">How it works</a>
+          <a href="#notes">Notes</a>
+        </nav>
+        <a class="btn btn--lime" href="#try">Try the demo <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="badge-line"><i aria-hidden="true"></i> AI research workspace · interactive demo</p>
+            <h1 id="hero-title">Read less.<br />Understand <em>more.</em></h1>
+            <p>Sona brings your sources, notes and questions into one focused workspace — so the answer is only the beginning.</p>
+            <div class="hero-actions">
+              <a class="btn btn--lime" href="#try">Try the demo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" href="#product">See what’s inside <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof" aria-label="Demo highlights">
+              <span>Source-grounded answers</span>
+              <span>Built for deep work</span>
+              <span>No setup required</span>
+            </div>
+          </div>
+
+          <div class="demo-card" id="try" aria-labelledby="demo-title">
+            <div class="demo-top">
+              <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong id="demo-title">Ask Sona</strong>
+              <span>Interactive simulation</span>
+            </div>
+            <div class="demo-body">
+              <div class="source-row" aria-label="Demo sources in this workspace">
+                <span>Workspace</span>
+                <span class="source-chip"><i></i>Interview notes</span>
+                <span class="source-chip"><i></i>Product brief</span>
+                <span class="source-chip"><i></i>Support themes</span>
+              </div>
+              <form class="prompt-box" id="ask-form">
+                <label for="prompt">Ask a question about the demo sources</label>
+                <input id="prompt" name="prompt" type="text" autocomplete="off" value="What did customers say about onboarding?" placeholder="Ask your sources anything…" />
+                <button class="ask-btn" type="submit" aria-label="Ask Sona">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </form>
+              <div class="answer" id="answer" role="region" aria-live="polite" aria-atomic="true">
+                <div class="answer-head"><i aria-hidden="true"></i> Answer · grounded in 3 demo sources</div>
+                <h3 id="answer-title">Onboarding feels promising — but the first win arrives too late.</h3>
+                <p class="answer-copy" id="answer-copy">Across the demo interviews, people understood the idea quickly. The drop-off came when they had to connect their own material before seeing anything useful.</p>
+                <ul class="answer-points" id="answer-points">
+                  <li>Lead with one visible outcome in the first session.</li>
+                  <li>Offer a small, real sample workspace instead of a blank canvas.</li>
+                  <li>Make the next step obvious once the first question is answered.</li>
+                </ul>
+                <div class="answer-cite"><span>Interview notes · 02</span><span>Support themes · 01</span><span>Product brief · 01</span></div>
+              </div>
+              <div class="demo-foot">
+                <span><i></i> Simulated response · demo data only</span>
+                <span>Try “pricing”, “notes” or “research”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="logo-band" aria-label="What Sona is designed for">
+        <div class="wrap logo-band-inner">
+          <span>Customer interviews</span>
+          <span>Product research</span>
+          <span>Long documents</span>
+          <span>Messy notes</span>
+          <span>Better questions</span>
+        </div>
+      </div>
+
+      <section class="section" id="product" aria-labelledby="product-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">A calmer way to think</p>
+            <h2 id="product-title">Your sources, finally <em>in conversation.</em></h2>
+            <p>Sona is built for the messy middle of a project: when you have plenty of material and need a clear thought to emerge from it.</p>
+          </div>
+          <div class="bento">
+            <article class="feature feature--tall">
+              <div class="feature-visual" aria-hidden="true">
+                <div class="thread">
+                  <div class="thread-row"><span>Interviews</span><i style="--w:88%"></i></div>
+                  <div class="thread-row"><span>Support notes</span><i style="--w:65%"></i></div>
+                  <div class="thread-row"><span>Product brief</span><i style="--w:78%"></i></div>
+                  <div class="thread-row"><span>Your question</span><i style="--w:54%"></i></div>
+                </div>
+                <div class="mini-note"><b aria-hidden="true">↗</b><span>Three sources point to the same friction: the first-run experience.</span></div>
+                <div class="thread-caption"><span>One thread across every source</span><span>05 citations</span></div>
+              </div>
+              <span class="feature-num">01 / ASK ACROSS EVERYTHING</span>
+              <h3>One question. Every source in the room.</h3>
+              <p>Ask in plain language. Sona works across interviews, briefs, notes and documents — and shows you the thread that connects them.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-visual" style="padding: 17px" aria-hidden="true">
+                <div class="swap-demo">
+                  <div class="doc-stack"><span class="doc-line"></span><span class="doc-line short"></span><span class="doc-line lime"></span><span class="doc-line"></span><span class="doc-line short"></span></div>
+                  <span class="swap-arrow">→</span>
+                  <div>
+                    <div class="profile"></div>
+                    <div class="profile-line"></div>
+                    <div class="profile-line short"></div>
+                  </div>
+                </div>
+                <div class="sync-row"><span><i></i> Themes, not tabs</span><span>Sorted by source</span></div>
+              </div>
+              <span class="feature-num">02 / SEE THE SHAPE OF IT</span>
+              <h3>Patterns you can actually see.</h3>
+              <p>Sona groups related ideas into living themes as new material arrives — so the signal rises above the noise.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-visual" style="padding: 17px" aria-hidden="true">
+                <div class="thread">
+                  <div class="thread-row"><span>Interview 04</span><i style="--w:72%"></i></div>
+                  <div class="thread-row"><span>Interview 09</span><i style="--w:57%"></i></div>
+                  <div class="thread-row"><span>Support · #128</span><i style="--w:47%"></i></div>
+                </div>
+                <div class="thread-caption"><span>“I got it… then I had to start from scratch.”</span><span>Source 02</span></div>
+              </div>
+              <span class="feature-num">03 / CHECK YOUR THINKING</span>
+              <h3>Every answer leaves a trail.</h3>
+              <p>Open the citation, read the surrounding context and judge the evidence for yourself. Nothing is asked to be taken on trust.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section how" id="how" aria-labelledby="how-title">
+        <div class="wrap how-grid">
+          <div class="how-intro">
+            <p class="kicker">From scattered to clear</p>
+            <h2 id="how-title">A short path to a <em>better question.</em></h2>
+            <p>No prompt engineering degree required. Bring the material you already have and start with the thing you’re trying to understand.</p>
+            <a class="btn btn--lime" href="#try">Try it above <span aria-hidden="true">↑</span></a>
+          </div>
+          <ol class="how-steps">
+            <li class="how-step">
+              <span class="how-num">01</span>
+              <div><h3>Bring what you have</h3><p>Drop in notes, documents or transcripts. In this demo the sources are already loaded in the workspace.</p><span class="mini-label">Sources stay yours</span></div>
+            </li>
+            <li class="how-step">
+              <span class="how-num">02</span>
+              <div><h3>Ask like a person</h3><p>Skip the perfect prompt. Ask what changed, what’s missing or what people kept coming back to.</p><span class="mini-label">Plain-language questions</span></div>
+            </li>
+            <li class="how-step">
+              <span class="how-num">03</span>
+              <div><h3>Follow the thread</h3><p>Read the concise answer, open the sources and turn the useful bits into a note for your team.</p><span class="mini-label">Grounded in your material</span></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="quote-band" id="notes" aria-label="A note on the idea">
+        <div class="wrap">
+          <figure class="quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div>
+              <blockquote>The point isn’t to read everything. It’s to notice what matters.</blockquote>
+              <figcaption>A note from the Sona demo concept</figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="final" aria-labelledby="final-title">
+        <div class="wrap">
+          <div class="final-inner">
+            <p class="kicker">Your next insight is already there</p>
+            <h2 id="final-title">Give your sources a <em>voice.</em></h2>
+            <p>This is a fully interactive front-end concept. Try the demo panel above — it simulates how a research answer could feel.</p>
+            <div class="hero-actions">
+              <a class="btn btn--lime" href="#try">Try the demo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" href="#product">Explore the features <span aria-hidden="true">↓</span></a>
+            </div>
+            <small>Demo concept · no account, no model and no data collection</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-grid">
+        <a class="brand" href="#top" aria-label="Sona — back to top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span>sona<span style="color:var(--lime)">.</span></span></a>
+        <p>© 2026 Sona — fictional demo brand · <a href="../../index.html">Demo build by YOUNG CODE</a></p>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('header');
+      const setHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+      setHeader();
+      window.addEventListener('scroll', setHeader, { passive: true });
+
+      const answers = {
+        pricing: {
+          title: 'Pricing is less of a blocker than confidence in the outcome.',
+          copy: 'In the demo material, price came up mostly when people could not picture what the first week would look like. Clear expectations mattered more than a lower number.',
+          points: ['Show a concrete first-week outcome beside the plan.', 'Let people switch or pause without a heavy conversation.', 'Answer “what do I get?” before “how much?” on the page.'],
+          cite: ['Interview notes · 03', 'Product brief · 02']
+        },
+        notes: {
+          title: 'The best notes are short, linked and easy to revisit.',
+          copy: 'A note works here when it keeps the thought and the evidence together. Long summaries were skipped; small connected notes kept coming back into the conversation.',
+          points: ['Keep each note to one idea with a link back to its source.', 'Let related notes gather around a shared theme.', 'Make the next action visible at the bottom of the note.'],
+          cite: ['Interview notes · 02', 'Support themes · 02']
+        },
+        research: {
+          title: 'The useful pattern appeared across all three source types.',
+          copy: 'Interviews explained the why, support threads showed where it hurt and the brief pointed to the intended outcome. Reading them together produced a sharper question than any one source alone.',
+          points: ['Start with the friction people describe in their own words.', 'Check it against the moments visible in support.', 'Turn the overlap into one testable question.'],
+          cite: ['Interview notes · 01', 'Support themes · 01', 'Product brief · 01']
+        },
+        default: {
+          title: 'Three themes stand out across the demo sources.',
+          copy: 'People like the promise of a calmer research process. They need the first useful result sooner, and they want to see where every answer came from.',
+          points: ['Show value before asking for a big setup.', 'Keep the source trail visible beside each answer.', 'Turn a good answer into a note that can travel with the team.'],
+          cite: ['Interview notes · 02', 'Support themes · 01', 'Product brief · 01']
+        }
+      };
+
+      const form = document.getElementById('ask-form');
+      const input = document.getElementById('prompt');
+      const answer = document.getElementById('answer');
+      const titleEl = document.getElementById('answer-title');
+      const copyEl = document.getElementById('answer-copy');
+      const pointsEl = document.getElementById('answer-points');
+      const citeRow = answer.querySelector('.answer-cite');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const query = input.value.trim().toLowerCase();
+        const topic = query.includes('price') || query.includes('pricing') || query.includes('cost') ? 'pricing'
+          : query.includes('note') || query.includes('summary') ? 'notes'
+          : query.includes('research') || query.includes('method') || query.includes('pattern') ? 'research'
+          : 'default';
+        const result = answers[topic];
+        clearTimeout(timer);
+        answer.classList.add('is-thinking');
+        answer.setAttribute('aria-busy', 'true');
+        const wait = reduce ? 0 : 420;
+        timer = setTimeout(() => {
+          titleEl.textContent = result.title;
+          copyEl.textContent = result.copy;
+          pointsEl.innerHTML = result.points.map((point) => `<li>${point}</li>`).join('');
+          citeRow.innerHTML = result.cite.map((item) => `<span>${item}</span>`).join('');
+          answer.classList.remove('is-thinking');
+          answer.removeAttribute('aria-busy');
+        }, wait);
+      });
+    </script>
+  </body>
+</html>

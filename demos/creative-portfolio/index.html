@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ff5a2a" />
+    <meta name="description" content="OFFSET — a demo creative portfolio concept. Bold identity design, art direction and visual systems for brands that refuse to blend in." />
+    <title>OFFSET — Ideas with an edge. | Demo concept</title>
+    <style>
+      :root {
+        --cream: #f0e8da;
+        --cream-2: #faf5ea;
+        --ink: #12110e;
+        --orange: #ff5a2a;
+        --blue: #2036ff;
+        --yellow: #ffd447;
+        --green: #1e5c46;
+        --line: rgba(18, 17, 14, 0.2);
+        --display: "Arial Black", "Helvetica Neue", "Segoe UI", Impact, sans-serif;
+        --body: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+        --pad: clamp(18px, 4vw, 54px);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+      ul, ol { margin: 0; padding: 0; list-style: none; }
+      a { color: inherit; text-decoration: none; }
+      button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+      svg { display: block; }
+      :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+      .wrap { width: min(100% - var(--pad) * 2, 1280px); margin-inline: auto; }
+      .demo-bar { display: flex; justify-content: space-between; gap: 16px; padding: 8px var(--pad); background: #0b0a08; color: #ded5c4; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+      .demo-bar span:first-child { color: var(--yellow); }
+      header { position: sticky; top: 0; z-index: 30; background: rgba(240, 232, 218, 0.88); border-bottom: 1px solid transparent; backdrop-filter: blur(16px); transition: border-color 0.3s, background-color 0.3s; }
+      header.is-scrolled { border-color: var(--line); background: rgba(240, 232, 218, 0.96); }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 76px; }
+      .brand { display: inline-flex; align-items: center; gap: 3px; font-family: var(--display); font-size: 22px; line-height: 1; letter-spacing: -0.07em; }
+      .brand sup { margin-top: -11px; color: var(--orange); font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0; }
+      .nav-links { display: flex; align-items: center; gap: 30px; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+      .nav-links a { position: relative; padding: 10px 0; }
+      .nav-links a::after { content: ""; position: absolute; right: 0; bottom: 5px; left: 0; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.3s var(--ease); }
+      .nav-links a:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+      .pill-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 17px; border: 1px solid var(--ink); border-radius: 999px; font-family: var(--mono); font-size: 9.5px; font-weight: 600; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; transition: transform 0.35s var(--ease), background-color 0.25s, color 0.25s, box-shadow 0.35s; }
+      .pill-link:hover { background: var(--ink); color: var(--cream); box-shadow: 0 12px 26px -15px rgba(18,17,14,.6); transform: translateY(-2px); }
+      .pill-link:active { transform: translateY(0) scale(0.98); }
+      .pill-link svg { transition: transform 0.35s var(--ease); }
+      .pill-link:hover svg { transform: translate(2px, -2px); }
+      .pill-link--solid { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+      .pill-link--solid:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .hero { position: relative; overflow: hidden; padding: clamp(50px, 6.5vw, 86px) 0 36px; background: var(--orange); }
+      .hero::before { content: ""; position: absolute; inset: 0; opacity: 0.24; background-image: radial-gradient(var(--ink) 0.8px, transparent 0.8px); background-size: 17px 17px; mask-image: linear-gradient(110deg, #000, transparent 64%); pointer-events: none; }
+      .hero-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: clamp(40px, 6vw, 82px); font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+      .hero-top span:last-child { text-align: right; }
+      .hero-title { position: relative; z-index: 1; font-family: var(--display); font-weight: 900; font-size: clamp(4.15rem, 16.2vw, 14.2rem); line-height: 0.79; letter-spacing: -0.085em; text-transform: uppercase; }
+      .hero-title span { display: block; width: fit-content; }
+      .hero-title .line-2 { margin-left: auto; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); letter-spacing: -0.075em; }
+      .hero-title .line-3 { position: relative; color: var(--ink); }
+      .hero-title .line-3 b { color: var(--blue); font-weight: inherit; }
+      .hero-star { display: inline-block; color: var(--yellow); font-family: var(--body); font-size: 0.82em; line-height: 0.6; letter-spacing: 0; text-shadow: none; transform: translateY(-0.05em) rotate(16deg); }
+      .hero-foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-top: clamp(38px, 5vw, 64px); padding-top: 24px; border-top: 2px solid var(--ink); }
+      .hero-foot p { max-width: 45ch; font-size: clamp(1rem, 1.4vw, 1.15rem); font-weight: 500; line-height: 1.5; letter-spacing: -0.02em; text-wrap: pretty; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+      .hero-badge { position: absolute; z-index: 2; top: 21%; right: clamp(28px, 10vw, 150px); display: grid; place-items: center; width: clamp(90px, 10vw, 132px); aspect-ratio: 1; border-radius: 50%; background: var(--blue); color: var(--cream); box-shadow: 5px 5px 0 var(--ink); animation: spinBadge 18s linear infinite; }
+      .hero-badge-inner { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--mono); font-size: clamp(7px, 0.65vw, 9px); font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; }
+      .hero-badge-inner strong { font-size: 1.9em; line-height: 0.8; }
+      .ticker { overflow: hidden; border-block: 2px solid var(--ink); background: var(--blue); color: var(--cream); }
+      .ticker-track { display: flex; width: max-content; animation: ticker 24s linear infinite; }
+      .ticker-group { display: flex; align-items: center; gap: 22px; padding: 13px 22px 13px 0; font-family: var(--display); font-size: clamp(1rem, 1.9vw, 1.5rem); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; }
+      .ticker-group span { display: inline-flex; align-items: center; gap: 22px; }
+      .ticker-group i { color: var(--yellow); font-family: var(--serif); font-weight: 400; font-size: 1.4em; }
+      .section { padding: clamp(76px, 9vw, 132px) 0; }
+      .label { display: inline-flex; align-items: center; gap: 9px; color: rgba(18,17,14,0.6); font-family: var(--mono); font-size: 9.5px; font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; }
+      .label::before { content: ""; width: 23px; height: 2px; background: var(--orange); }
+      .work-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(34px, 4.6vw, 54px); }
+      .work-head h2 { max-width: 850px; margin-top: 16px; font-family: var(--display); font-size: clamp(2.95rem, 7vw, 6.8rem); font-weight: 900; line-height: 0.86; letter-spacing: -0.075em; text-transform: uppercase; text-wrap: balance; }
+      .work-head h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; font-size: 0.94em; letter-spacing: -0.055em; text-transform: none; }
+      .work-head p { max-width: 33ch; color: rgba(18,17,14,0.65); font-size: 14px; line-height: 1.68; }
+      .work-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(22px, 4vw, 52px); align-items: start; }
+      .projects-tabs { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+      .project-tab { position: relative; display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 12px; min-height: 118px; padding: 18px 7px; border-bottom: 1px solid var(--line); color: var(--ink); transition: padding-left 0.38s var(--ease), background-color 0.3s, color 0.3s; }
+      .project-tab:hover { padding-left: 14px; background: rgba(255,255,255,0.22); }
+      .project-tab[aria-selected="true"] { padding-left: 14px; background: var(--ink); color: var(--cream); }
+      .tab-num { align-self: start; padding-top: 6px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; opacity: 0.62; }
+      .tab-title { display: block; font-family: var(--display); font-size: clamp(1.9rem, 3.3vw, 3.1rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.065em; text-transform: uppercase; }
+      .tab-sub { display: block; margin-top: 6px; font-family: var(--mono); font-size: 9px; line-height: 1.5; letter-spacing: 0.06em; opacity: 0.68; text-transform: uppercase; }
+      .tab-arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; opacity: 0.55; transition: transform 0.35s var(--ease), opacity 0.25s, background-color 0.25s, color 0.25s; }
+      .project-tab:hover .tab-arrow, .project-tab[aria-selected="true"] .tab-arrow { background: var(--orange); border-color: var(--orange); color: var(--ink); opacity: 1; transform: rotate(45deg); }
+      .work-preview { position: sticky; top: 102px; min-width: 0; }
+      .art-frame { position: relative; aspect-ratio: 1.11 / 1; overflow: hidden; border: 2px solid var(--ink); border-radius: 6px; background: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+      .art-panel { position: absolute; inset: 0; display: block; overflow: hidden; opacity: 0; visibility: hidden; transform: scale(1.035); transition: opacity 0.45s ease, transform 0.7s var(--ease), visibility 0.45s; }
+      .art-panel.is-active { opacity: 1; visibility: visible; transform: none; }
+      .art-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .art-meta p { max-width: 53ch; color: rgba(18,17,14,0.72); font-size: 13.5px; line-height: 1.65; }
+      .art-tags { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+      .art-tags span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 8px; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; }
+      /* Kinetic — cobalt, orange, yellow, bold type */
+      .art--kinetic { background: var(--blue); color: var(--cream); }
+      .art--kinetic::before { content: ""; position: absolute; top: 9%; right: -12%; width: 56%; aspect-ratio: 1; border: clamp(20px, 4vw, 52px) solid var(--orange); border-radius: 50%; }
+      .art--kinetic::after { content: ""; position: absolute; right: 11%; bottom: 6%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+      .kin-top { position: absolute; z-index: 2; top: 6%; right: 6%; left: 6%; display: flex; justify-content: space-between; gap: 14px; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .kin-word { position: absolute; z-index: 3; top: 41%; left: -2%; font-family: var(--display); font-size: clamp(3.9rem, 8.3vw, 7.4rem); font-weight: 900; line-height: 0.78; letter-spacing: -0.085em; text-transform: uppercase; white-space: nowrap; transform: rotate(-6deg); }
+      .kin-word em { color: var(--yellow); font-style: normal; }
+      .kin-sub { position: absolute; z-index: 3; right: 6%; bottom: 6%; width: 38%; color: var(--ink); font-family: var(--mono); font-size: clamp(8px, 0.78vw, 11px); font-weight: 600; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; }
+      .kin-mini { position: absolute; z-index: 3; bottom: 6%; left: 6%; display: grid; gap: 4px; font-family: var(--mono); font-size: 8px; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+      /* Form — deep green, cream, quiet packaging */
+      .art--form { background: var(--green); color: var(--cream); }
+      .art--form::before { content: ""; position: absolute; top: -24%; left: -16%; width: 72%; aspect-ratio: 1; border: 1px solid rgba(240,232,218,0.25); border-radius: 50%; box-shadow: 0 0 0 35px rgba(240,232,218,.035), 0 0 0 70px rgba(240,232,218,.025); }
+      .form-top { position: absolute; top: 6%; right: 6%; left: 6%; display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; }
+      .form-title { position: absolute; top: 12%; right: 7%; color: var(--cream); font-family: var(--serif); font-size: clamp(4rem, 8.8vw, 7.6rem); font-style: italic; font-weight: 500; line-height: 0.85; letter-spacing: -0.06em; }
+      .pack { position: absolute; bottom: -4%; left: 11%; width: 27%; aspect-ratio: 0.62 / 1; border: 1px solid rgba(240,232,218,.35); border-radius: 8px 8px 3px 3px; background: linear-gradient(112deg, #e7dcc7 0 36%, #c8b89c 36% 40%, #f4ecdd 40% 100%); box-shadow: -14px 17px 0 rgba(0,0,0,0.18); transform: rotate(-8deg); }
+      .pack::before { content: "FORM"; position: absolute; top: 31%; right: 0; left: 0; color: var(--ink); font-family: var(--display); font-size: clamp(15px, 2.2vw, 30px); line-height: 1; letter-spacing: -0.06em; text-align: center; transform: rotate(90deg); }
+      .pack--two { bottom: -11%; left: 38%; width: 25%; background: linear-gradient(112deg, #1e5c46 0 36%, #143d2f 36% 41%, #2c6b53 41% 100%); transform: rotate(5deg); }
+      .pack--two::before { color: var(--cream); }
+      .form-caption { position: absolute; right: 7%; bottom: 8%; width: 31%; color: var(--cream); font-family: var(--mono); font-size: clamp(8px, 0.72vw, 10px); line-height: 1.55; letter-spacing: 0.04em; text-transform: uppercase; }
+      .form-stamp { position: absolute; top: 47%; right: 10%; display: grid; place-items: center; width: clamp(58px, 6.7vw, 88px); aspect-ratio: 1; border: 1px solid var(--orange); border-radius: 50%; color: var(--orange); font-family: var(--mono); font-size: 7.5px; line-height: 1.4; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; transform: rotate(8deg); }
+      /* Vanta — ink, lime, cream, modular grid */
+      .art--vanta { background: #0c0d0c; color: var(--cream); }
+      .art--vanta::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(240,232,218,.095) 1px, transparent 1px), linear-gradient(90deg, rgba(240,232,218,.095) 1px, transparent 1px); background-size: 12.5% 12.5%; }
+      .vanta-top { position: absolute; z-index: 2; top: 6%; right: 6%; left: 6%; display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; }
+      .vanta-block { position: absolute; z-index: 2; top: 16%; left: 6%; width: 43%; aspect-ratio: 1 / 0.86; display: flex; flex-direction: column; justify-content: space-between; padding: 7%; background: var(--yellow); color: var(--ink); }
+      .vanta-block strong { font-family: var(--display); font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 0.78; letter-spacing: -0.08em; }
+      .vanta-block span { font-family: var(--mono); font-size: clamp(7px, 0.65vw, 9px); font-weight: 600; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; }
+      .vanta-orb { position: absolute; z-index: 2; top: 20%; right: 9%; width: 35%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #e6ffbb, #c9f66b 32%, #2036ff 72%, #0c0d0c 100%); box-shadow: 0 0 42px rgba(104, 144, 255, 0.32); }
+      .vanta-ring { position: absolute; z-index: 2; top: 47%; right: 15%; width: 24%; aspect-ratio: 1; border: 1px solid var(--cream); border-radius: 50%; opacity: 0.55; }
+      .vanta-word { position: absolute; z-index: 3; right: 5%; bottom: 7%; left: 5%; color: var(--cream); font-family: var(--display); font-size: clamp(3.2rem, 8vw, 7.4rem); font-weight: 900; line-height: 0.76; letter-spacing: -0.09em; text-align: right; text-transform: uppercase; }
+      .vanta-word em { color: var(--yellow); font-style: normal; }
+      .vanta-note { position: absolute; z-index: 3; bottom: 8%; left: 6%; max-width: 30%; color: #c9c5b9; font-family: var(--mono); font-size: clamp(7px, 0.65vw, 9px); line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase; }
+      .about { background: var(--cream-2); }
+      .about-grid { display: grid; grid-template-columns: minmax(150px, .32fr) minmax(0, 1.68fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+      .about h2 { max-width: 18ch; font-family: var(--display); font-size: clamp(2.3rem, 4.6vw, 4.65rem); font-weight: 900; line-height: 0.96; letter-spacing: -0.058em; text-transform: uppercase; text-wrap: balance; }
+      .about h2 em { color: var(--orange); font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: -0.045em; text-transform: none; }
+      .about-copy p { max-width: 57ch; margin-top: 25px; color: rgba(18,17,14,.67); font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.72; text-wrap: pretty; }
+      .about-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 38px; }
+      .about-card { padding: 19px 18px 20px; border: 1px solid var(--line); border-radius: 13px; background: var(--cream); }
+      .about-card span { color: rgba(18,17,14,.54); font-family: var(--mono); font-size: 8.5px; letter-spacing: .08em; }
+      .about-card h3 { margin-top: 27px; font-family: var(--display); font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: .95; letter-spacing: -.045em; text-transform: uppercase; }
+      .about-card p { margin-top: 9px; color: rgba(18,17,14,.64); font-size: 12.5px; line-height: 1.55; }
+      .contact { position: relative; overflow: hidden; padding: clamp(74px, 9vw, 132px) 0 clamp(58px, 7vw, 104px); background: var(--blue); color: var(--cream); }
+      .contact::after { content: "✳"; position: absolute; top: -12%; right: 2%; color: var(--orange); font-family: var(--serif); font-size: clamp(19rem, 38vw, 36rem); line-height: 1; opacity: .95; pointer-events: none; }
+      .contact .label { position: relative; z-index: 1; color: rgba(240,232,218,.75); }
+      .contact .label::before { background: var(--yellow); }
+      .contact h2 { position: relative; z-index: 1; max-width: 12ch; margin-top: 22px; font-family: var(--display); font-size: clamp(3.25rem, 8.8vw, 8.6rem); font-weight: 900; line-height: 0.82; letter-spacing: -0.08em; text-transform: uppercase; text-wrap: balance; }
+      .contact h2 em { color: var(--yellow); font-family: var(--serif); font-weight: 400; font-size: 1.02em; letter-spacing: -0.05em; text-transform: none; }
+      .contact-bottom { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-top: clamp(44px, 7vw, 84px); }
+      .contact-bottom p { max-width: 42ch; color: rgba(240,232,218,.75); font-size: 15px; line-height: 1.7; }
+      .contact-bottom a { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1; letter-spacing: -0.045em; border-bottom: 2px solid var(--cream); padding-bottom: 7px; transition: color .25s, border-color .25s, gap .3s var(--ease); }
+      .contact-bottom a:hover { gap: 16px; color: var(--yellow); border-color: var(--yellow); }
+      .contact .hero-actions { position: relative; z-index: 1; margin-top: 26px; }
+      .contact .pill-link--solid { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+      .contact .pill-link--solid:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+      .contact .pill-link--outline { border-color: rgba(240,232,218,.5); color: var(--cream); }
+      .contact .pill-link--outline:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+      footer { padding: 28px 0; background: #0b0a08; color: #d3cabc; }
+      .footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+      footer .brand sup { color: var(--yellow); }
+      .footer-grid p { color: rgba(211,202,188,.55); font-family: var(--mono); font-size: 8.5px; line-height: 1.7; letter-spacing: 0.07em; text-transform: uppercase; }
+      .footer-grid a:not(.brand) { color: var(--cream); }
+      .footer-grid a:not(.brand):hover { color: var(--yellow); }
+      @keyframes spinBadge { to { transform: rotate(360deg); } }
+      @keyframes ticker { to { transform: translateX(-50%); } }
+      @media (max-width: 980px) {
+        .nav-links { display: none; }
+        .hero-badge { top: 16%; right: 6%; width: 94px; }
+        .work-grid { grid-template-columns: 1fr; }
+        .work-preview { position: static; }
+        .projects-tabs { border-top-width: 2px; }
+        .project-tab { min-height: 94px; }
+        .tab-title { font-size: clamp(2rem, 6vw, 3rem); }
+        .about-grid { grid-template-columns: 1fr; gap: 26px; }
+        .about-grid > .label { margin-bottom: 0; }
+      }
+      @media (max-width: 640px) {
+        .demo-bar span:nth-child(2) { display: none; }
+        .nav { min-height: 66px; }
+        .nav .pill-link { min-height: 42px; padding-inline: 14px; font-size: 8.5px; }
+        .hero { padding-top: 34px; }
+        .hero-top { margin-bottom: 42px; font-size: 8px; }
+        .hero-top span:first-child { max-width: 20ch; }
+        .hero-badge { display: none; }
+        .hero-title { font-size: clamp(4rem, 20.5vw, 7.3rem); line-height: .82; }
+        .hero-title .line-2 { margin-left: 0; text-shadow: 2px 2px 0 var(--ink); }
+        .hero-title .line-3 { font-size: .82em; }
+        .hero-foot { margin-top: 36px; }
+        .hero-actions .pill-link { flex: 1 1 165px; min-height: 48px; }
+        .project-tab { grid-template-columns: 30px minmax(0,1fr) auto; min-height: 88px; padding-block: 15px; gap: 8px; }
+        .project-tab[aria-selected="true"], .project-tab:hover { padding-left: 8px; }
+        .tab-arrow { width: 30px; height: 30px; }
+        .art-frame { aspect-ratio: 1 / 0.92; box-shadow: 5px 5px 0 var(--ink); }
+        .art-meta { flex-direction: column; gap: 12px; }
+        .about-list { grid-template-columns: 1fr; }
+        .about-card h3 { margin-top: 14px; }
+        .contact h2 { font-size: clamp(3.05rem, 14.5vw, 5rem); }
+        .contact::after { top: -4%; right: -20%; font-size: 24rem; opacity: .22; }
+        .contact .hero-actions .pill-link { flex: 1 1 180px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        .hero-badge, .ticker-track { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <span>Demo concept</span>
+      <span>Creative Portfolio · OFFSET is a fictional studio identity</span>
+    </div>
+
+    <header id="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="OFFSET home">OFFSET<sup>®</sup></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="pill-link" href="#contact">Open for projects <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-top">
+            <span>Independent visual designer / art director</span>
+            <span>Portfolio 2026 — Vol. 01</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">
+            <span>Ideas</span>
+            <span class="line-2">with an</span>
+            <span class="line-3">Edge<span class="hero-star" aria-hidden="true">✳</span></span>
+          </h1>
+          <div class="hero-badge" aria-hidden="true">
+            <span class="hero-badge-inner"><strong>✳</strong>Make it<br />unmissable</span>
+          </div>
+          <div class="hero-foot">
+            <p>Bold identities and visual systems for brands that would rather be remembered than blend in.</p>
+            <div class="hero-actions">
+              <a class="pill-link pill-link--solid" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+              <a class="pill-link" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Brand identity <i>✳</i> Art direction <i>✳</i> Packaging <i>✳</i> Campaigns <i>✳</i></span>
+            <span>Brand identity <i>✳</i> Art direction <i>✳</i> Packaging <i>✳</i> Campaigns <i>✳</i></span>
+          </div>
+          <div class="ticker-group">
+            <span>Brand identity <i>✳</i> Art direction <i>✳</i> Packaging <i>✳</i> Campaigns <i>✳</i></span>
+            <span>Brand identity <i>✳</i> Art direction <i>✳</i> Packaging <i>✳</i> Campaigns <i>✳</i></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="work-head">
+            <div>
+              <p class="label">Selected offsets / 2026</p>
+              <h2 id="work-title">Work with a <em>point of view.</em></h2>
+            </div>
+            <p>Three self-initiated identities made for this demo. Pick a project to change the canvas.</p>
+          </div>
+
+          <div class="work-grid">
+            <div class="projects-tabs" role="tablist" aria-label="Demo projects" aria-orientation="vertical">
+              <button class="project-tab" id="tab-kinetic" role="tab" aria-selected="true" aria-controls="panel-kinetic" tabindex="0" data-project="kinetic">
+                <span class="tab-num">01</span>
+                <span><span class="tab-title">Kinetic</span><span class="tab-sub">Music festival identity · 2026</span></span>
+                <span class="tab-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="project-tab" id="tab-form" role="tab" aria-selected="false" aria-controls="panel-form" tabindex="-1" data-project="form">
+                <span class="tab-num">02</span>
+                <span><span class="tab-title">Form</span><span class="tab-sub">Specialty coffee packaging · 2026</span></span>
+                <span class="tab-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="project-tab" id="tab-vanta" role="tab" aria-selected="false" aria-controls="panel-vanta" tabindex="-1" data-project="vanta">
+                <span class="tab-num">03</span>
+                <span><span class="tab-title">Vanta</span><span class="tab-sub">Digital studio relaunch · 2026</span></span>
+                <span class="tab-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="work-preview">
+              <div class="art-frame">
+                <div class="art-panel art--kinetic is-active" id="panel-kinetic" role="tabpanel" aria-labelledby="tab-kinetic" data-art="kinetic">
+                  <div class="kin-top"><span>Kinetic Sound Festival</span><span>Identity / 01</span></div>
+                  <div class="kin-word">KIN<em>ETIC</em></div>
+                  <span class="kin-mini">Three days of sound<br />at the edge of the city</span>
+                  <span class="kin-sub">A system built for volume. Loud type, moving colour, zero background noise.</span>
+                </div>
+                <div class="art-panel art--form" id="panel-form" role="tabpanel" aria-labelledby="tab-form" data-art="form">
+                  <div class="form-top"><span>Form Coffee Roasters</span><span>Packaging / 02</span></div>
+                  <div class="form-title">form.</div>
+                  <span class="pack" aria-hidden="true"></span>
+                  <span class="pack pack--two" aria-hidden="true"></span>
+                  <span class="form-stamp" aria-hidden="true">Slow<br />roasted<br />always</span>
+                  <span class="form-caption">Quiet packaging for a very particular daily ritual. No shout. Just a good cup.</span>
+                </div>
+                <div class="art-panel art--vanta" id="panel-vanta" role="tabpanel" aria-labelledby="tab-vanta" data-art="vanta">
+                  <div class="vanta-top"><span>Vanta Digital</span><span>Relaunch / 03</span></div>
+                  <span class="vanta-orb" aria-hidden="true"></span>
+                  <span class="vanta-ring" aria-hidden="true"></span>
+                  <div class="vanta-block"><strong>VANTA<br />STUDIO</strong><span>A digital practice<br />for the next interface</span></div>
+                  <span class="vanta-word">New<em>.</em><br />Standard</span>
+                  <span class="vanta-note">A modular identity that behaves like a product — built to flex, not break.</span>
+                </div>
+              </div>
+              <div class="art-meta" id="art-meta" aria-live="polite">
+                <p id="art-description">A high-energy identity system for a fictional three-day music festival — built around oversized type, clashing colour and nonstop movement.</p>
+                <div class="art-tags" id="art-tags"><span>Identity</span><span>Art direction</span><span>Campaign</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <p class="label">About the practice</p>
+          <div class="about-copy">
+            <h2 id="about-title">Small studio energy. <em>Big</em> visual opinions.</h2>
+            <p>OFFSET is a design practice built on a simple idea: a brand should feel like something. We turn strategy into identity systems with a strong point of view — then make sure they hold up everywhere they show up.</p>
+            <div class="about-list">
+              <article class="about-card"><span>01 / IDENTITY</span><h3>Distinct by design</h3><p>Names, marks, type and colour working as one recognisable system.</p></article>
+              <article class="about-card"><span>02 / DIRECTION</span><h3>A world, not a deck</h3><p>Art direction that gives every touchpoint the same unmistakable pulse.</p></article>
+              <article class="about-card"><span>03 / MOTION</span><h3>Built to move</h3><p>Flexible rules for screens, spaces and everything in between.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <p class="label">Have something in mind?</p>
+          <h2 id="contact-title">Let’s make something <em>loud.</em></h2>
+          <div class="hero-actions">
+            <a class="pill-link pill-link--solid" href="mailto:hello@offset.example?subject=Project%20enquiry">Start a project <span aria-hidden="true">↗</span></a>
+            <a class="pill-link pill-link--outline" href="#work">Back to the work <span aria-hidden="true">↑</span></a>
+          </div>
+          <div class="contact-bottom">
+            <p>Good projects start with a clear thought and a little nerve. Tell me what you’re building and where you want it to go.</p>
+            <a href="mailto:hello@offset.example">hello@offset.example <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-grid">
+        <a class="brand" href="#top" aria-label="OFFSET — back to top">OFFSET<sup>®</sup></a>
+        <p>© 2026 OFFSET — fictional demo brand · <a href="../../index.html">Demo build by YOUNG CODE</a></p>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('header');
+      const setHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+      setHeader();
+      window.addEventListener('scroll', setHeader, { passive: true });
+
+      const details = {
+        kinetic: {
+          description: 'A high-energy identity system for a fictional three-day music festival — built around oversized type, clashing colour and nonstop movement.',
+          tags: ['Identity', 'Art direction', 'Campaign']
+        },
+        form: {
+          description: 'An understated packaging world for a fictional specialty coffee roaster. Deep green, warm paper and one confident serif, designed to feel good in the hand.',
+          tags: ['Packaging', 'Brand identity', 'Print']
+        },
+        vanta: {
+          description: 'A modular relaunch identity for a fictional digital studio — a dark grid, a bright signal and a system that flexes as quickly as the product does.',
+          tags: ['Digital identity', 'Motion', 'Guidelines']
+        }
+      };
+      const tabs = Array.from(document.querySelectorAll('.project-tab'));
+      const panels = Array.from(document.querySelectorAll('.art-panel'));
+      const description = document.getElementById('art-description');
+      const tags = document.getElementById('art-tags');
+
+      function selectProject(key, focus = false) {
+        tabs.forEach((tab) => {
+          const selected = tab.dataset.project === key;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && focus) tab.focus();
+        });
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.art === key));
+        description.textContent = details[key].description;
+        tags.innerHTML = details[key].tags.map((tag) => `<span>${tag}</span>`).join('');
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectProject(tab.dataset.project));
+        tab.addEventListener('keydown', (event) => {
+          let next = null;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next === null) return;
+          event.preventDefault();
+          selectProject(tabs[next].dataset.project, true);
+        });
+      });
+    </script>
+  </body>
+</html>
